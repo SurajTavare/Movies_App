@@ -19,11 +19,9 @@ class _WelcomePageState extends State<WelcomePage> {
   void checkLogin() async {
     final shredpref = await SharedPreferences.getInstance();
     final login = shredpref.getBool("login") ?? false;
-    print("login$login");
     setState(() {
       _islogin = login;
     });
-    print("isssssssslogin$_islogin");
   }
 @override
   void initState() {
@@ -57,11 +55,12 @@ class _WelcomePageState extends State<WelcomePage> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  SizedBox(height: 35),
                   Text("Welcome", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 35)),
-                  SizedBox(height: 20),
+                  SizedBox(height: 40),
                   Text(
-                    "Discover movies that match your mood. \n from blockbusters to hidden gems...",
-                    style: TextStyle(fontSize: 17, color: Colors.grey.shade300),
+                    "Discover movies that match your mood. \nfrom BLOCKBUSTERS to hidden GEMS...",
+                    style: TextStyle(fontSize: 17, color: Colors.grey.shade900),
                   ),
                 ],
               ),
@@ -74,7 +73,6 @@ class _WelcomePageState extends State<WelcomePage> {
               padding: const EdgeInsets.all(34.0),
               child: ElevatedButton.icon(
                 onPressed: () {
-                  print("login pushing$_islogin");
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(

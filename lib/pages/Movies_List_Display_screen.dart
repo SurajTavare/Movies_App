@@ -33,6 +33,9 @@ class _MoviesListDisplayState extends State<MoviesListDisplay> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final width= size.width;
+    final height = size.height;
     final moviesDataProvider = context.watch<moviesProvider>();
     return Scaffold(
       appBar: AppBar(
@@ -209,12 +212,13 @@ class _MoviesListDisplayState extends State<MoviesListDisplay> {
                 ? GridView.builder(
                     itemCount: moviesDataProvider.fliteredMovies.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: 0.7,
-                      crossAxisSpacing: 8,
-                      mainAxisSpacing: 8,
+                      crossAxisCount: width < 600 ? 2 : 4,
+                      childAspectRatio: 0.5,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
                     ),
                     itemBuilder: (context, index) {
+
                       final movie = moviesDataProvider.fliteredMovies[index];
                       final imageUrl = movie['poster_path'] == '' || movie['poster_path'] == null
                           ? 'https://as2.ftcdn.net/v2/jpg/12/66/10/29/1000_F_1266102982_ZnwpPxmQJ089ANmcTNJVC4Tk61zxb96b.jpg'

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app/pages/Movies_List_Display_screen.dart';
 import 'package:movies_app/pages/signup_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wave/config.dart';
@@ -61,6 +62,7 @@ class LoginScreen extends StatelessWidget {
                     onPressed: () async {
                       final sharedPref = await SharedPreferences.getInstance();
                       sharedPref.setBool("login", true);
+                      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=> MoviesListDisplay()));
 
 
                     },
